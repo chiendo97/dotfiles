@@ -145,6 +145,21 @@
           ];
         };
 
+        # Independent clone of homelab-pve with the same NixOS configuration.
+        "obi-pve" = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            agenix.nixosModules.default
+            ./hosts/homelab-pve/hardware-configuration.nix
+            ./hosts/homelab-pve/configuration.nix
+            ({ lib, ... }: {
+              networking.hostName = lib.mkForce "obi-pve";
+              services.tailscale.enable = lib.mkForce true;
+              fileSystems."/srv/selfhost/zk".enable = lib.mkForce false;
+            })
+          ];
+        };
+
         # Selfhost Proxmox VM. Replaces the old Debian Docker VM.
         "selfhost-pve" = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
