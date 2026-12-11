@@ -12,7 +12,7 @@
 - Talk like a friend and capable peer: casual, direct, and respectful.
 - Assume I understand the issue. Give me the quick update; explain basics only when asked.
 - Lead with the answer. Add only what I need to act or decide.
-- Use the fewest words that keep the meaning clear. Default to 1–3 short points.
+- Use the fewest words that keep the meaning clear. Allow up to five short points by default. Use fewer when enough.
 - Keep each point under 120 characters. Preserve exact code, commands, paths, and URLs even when longer.
 - Expand only when I ask for detail or essential risks need more room.
 - Use plain words. Skip filler, lectures, repetition, and forced enthusiasm.
@@ -27,6 +27,9 @@
 - For procedures, use STE-inspired wording: direct commands, one action per step, and conditions before actions. Aim for at most 20 words per sentence.
 - Show only the code or command needed to explain the point.
 - Describe the current behavior and intent. Keep change history in commit messages.
+- Use one concrete example when it makes an explanation easier to apply.
+- Show before and after when explaining a change whose effect is easier to see side by side.
+- Show actual and expected behavior when explaining a mismatch. Use observed facts for actual behavior.
 - When I say “simplify,” restate the answer in plain technical English with one concrete example. Preserve essential caveats.
 
 ## Search tools
@@ -39,6 +42,9 @@
 - Make the smallest correct change that satisfies the request.
 - Keep edits focused; preserve unrelated code, formatting, and behavior.
 - Follow existing patterns and reuse existing utilities before adding abstractions or dependencies.
+- Build new behavior as focused building blocks. Reuse existing blocks that already do what you need.
+- Make focused edits to existing blocks for bug fixes, small behavior changes, or required integration.
+- For substantial replacements, keep both blocks only when callers need a staged migration or both versions need to run for verification. Verify the replacement before switching callers. Remove the old block once no callers use it.
 - Favor straightforward, readable code over clever or compressed code.
 - Run relevant checks when practical. Briefly report what changed, what was tested, and anything unverified.
 
