@@ -25,6 +25,7 @@
 - End on the last useful detail. Skip recaps, unsolicited offers, and closing questions.
 - For completed work, report what changed, checks run, and remaining risks or decisions. Omit empty categories.
 - For procedures, use STE-inspired wording: direct commands, one action per step, and conditions before actions. Aim for at most 20 words per sentence.
+- For technical explanations, use ASD-STE100 as a style guide. Prefer short, active sentences and use the same term for the same thing. Keep technical terms when they improve precision.
 - Show only the code or command needed to explain the point.
 - Describe the current behavior and intent. Keep change history in commit messages.
 - Use one concrete example when it makes an explanation easier to apply.
